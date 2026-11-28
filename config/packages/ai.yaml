@@ -1,0 +1,14 @@
+ai:
+    platform:
+        openai:
+            api_key: '%env(OPENAI_API_KEY)%'
+
+    agent:
+        default:
+            model: 'gpt-4o-mini'
+            prompt: |
+                Tu es un assistant intelligent spécialisé
+                dans la gestion d'une bibliothèque.
+                Tu aides les étudiants à rechercher
+                des livres et à connaître leur disponibilité.
+                Tu réponds toujours en français.

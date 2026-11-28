@@ -1,0 +1,101 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue des livres{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h1 class="text-center mb-4">📚 Catalogue de la bibliothèque</h1>
+
+    <p class="text-center">
+        Bienvenue dans votre espace étudiant.
+    </p>
+
+    {% if livres is empty %}
+
+        <div class="alert alert-warning">
+            Aucun livre disponible dans le catalogue.
+        </div>
+
+    {% else %}
+
+        <div class="row">
+
+            {% for livre in livres %}
+
+                <div class="col-md-4 mb-4">
+
+                    <div class="card h-100 shadow">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                {{ livre.titre }}
+                            </h5>
+
+                            <p>
+                                <strong>ISBN :</strong>
+                                {{ livre.isbn }}
+                            </p>
+
+                            <p>
+                                <strong>Catégorie :</strong>
+                                {{ livre.categorie.nom }}
+                            </p>
+
+                            <p>
+                                <strong>Éditeur :</strong>
+                                {{ livre.editeur.nom }}
+                            </p>
+
+                            <p>
+                                <strong>Auteurs :</strong>
+
+                                {% for auteur in livre.auteurs %}
+                                    {{ auteur.nom }} {{ auteur.prenom }}
+                                {% else %}
+                                    Aucun auteur
+                                {% endfor %}
+                            </p>
+
+                            <p>
+                                <strong>Pages :</strong>
+                                {{ livre.nombrePages }}
+                            </p>
+
+                            <p>
+                                <strong>Disponibilité :</strong>
+
+                                {% if livre.disponible %}
+                                    <span class="text-success">
+                                        Disponible
+                                    </span>
+                                {% else %}
+                                    <span class="text-danger">
+                                        Non disponible
+                                    </span>
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+    <a href="{{ path('app_logout') }}"
+       class="btn btn-danger">
+        Déconnexion
+    </a>
+
+</div>
+
+{% endblock %}

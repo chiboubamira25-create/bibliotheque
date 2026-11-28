@@ -1,0 +1,215 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Assistant IA - Bibliothèque{% endblock %}
+
+{% block stylesheets %}
+<style>
+    body {
+        background: #f3f5f9;
+        font-family: Arial, sans-serif;
+    }
+
+    .chat-container {
+        max-width: 900px;
+        margin: 45px auto;
+        padding: 20px;
+    }
+
+    .chat-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .chat-header {
+        background: #243447;
+        color: white;
+        padding: 25px;
+    }
+
+    .chat-header h2 {
+        margin: 0 0 8px;
+    }
+
+    .chat-header p {
+        margin: 0;
+        color: #dbe4ee;
+    }
+
+    .chat-body {
+        padding: 25px;
+        min-height: 350px;
+    }
+
+    .welcome {
+        background: #edf5ff;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        color: #243447;
+    }
+
+    .question {
+        text-align: right;
+        margin: 20px 0;
+    }
+
+    .question span {
+        display: inline-block;
+        background: #2563eb;
+        color: white;
+        padding: 13px 18px;
+        border-radius: 15px 15px 0 15px;
+        max-width: 80%;
+        text-align: left;
+    }
+
+    .answer {
+        margin: 20px 0;
+    }
+
+    .answer-content {
+        background: #f1f3f6;
+        padding: 18px;
+        border-radius: 0 15px 15px 15px;
+        margin-top: 10px;
+        line-height: 1.7;
+    }
+
+    .chat-form {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .chat-form input {
+        flex: 1;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        outline: none;
+    }
+
+    .chat-form button {
+        border: none;
+        background: #2563eb;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .chat-form button:hover {
+        background: #1d4ed8;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #243447;
+        text-decoration: none;
+    }
+
+    @media(max-width: 600px) {
+        .chat-container {
+            margin: 15px auto;
+            padding: 10px;
+        }
+
+        .chat-form {
+            flex-direction: column;
+        }
+
+        .chat-form button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+
+<div class="chat-container">
+
+    <a href="{{ path('app_dashboard') }}" class="back-link">
+        ← Retour au tableau de bord
+    </a>
+
+    <div class="chat-card">
+
+        <div class="chat-header">
+            <h2>🤖 Assistant IA</h2>
+            <p>Votre assistant intelligent de bibliothèque</p>
+        </div>
+
+        <div class="chat-body">
+
+            <div class="welcome">
+                <strong>Bonjour ! 👋</strong>
+                <p>
+                    Je suis votre assistant IA.
+                    Je peux vous aider à rechercher des livres
+                    et à comprendre le fonctionnement de la bibliothèque.
+                </p>
+                <p>Comment puis-je vous aider ?</p>
+            </div>
+
+            {% for message in app.flashes('error') %}
+                <div style="background:#fee2e2;color:#991b1b;padding:15px;border-radius:8px;margin-bottom:15px;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+            {% for message in app.flashes('warning') %}
+                <div style="background:#fef3c7;color:#92400e;padding:15px;border-radius:8px;margin-bottom:15px;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+            {% if question %}
+                <div class="question">
+                    <span>{{ question }}</span>
+                </div>
+            {% endif %}
+
+            {% if answer %}
+                <div class="answer">
+                    <strong>🤖 Assistant IA :</strong>
+
+                    <div class="answer-content">
+                        {{ answer|nl2br }}
+                    </div>
+                </div>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ path('app_chat') }}"
+                  class="chat-form">
+
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('chat_message') }}"
+                >
+
+                <input
+                    type="text"
+                    name="message"
+                    placeholder="Écrivez votre question ici..."
+                    maxlength="1000"
+                    required
+                >
+
+                <button type="submit">
+                    Envoyer ➤
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

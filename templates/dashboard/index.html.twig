@@ -1,0 +1,158 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - Bibliothèque{% endblock %}
+
+{% block body %}
+
+<style>
+    body {
+        background: #f4f6f9;
+        font-family: Arial, sans-serif;
+    }
+
+    .sidebar {
+        width: 240px;
+        min-height: 100vh;
+        background: #243447;
+        color: white;
+        position: fixed;
+        padding: 25px 15px;
+    }
+
+    .sidebar h3 {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .sidebar a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 13px;
+        margin-bottom: 8px;
+        border-radius: 6px;
+    }
+
+    .sidebar a:hover {
+        background: #34495e;
+    }
+
+    .main {
+        margin-left: 240px;
+        padding: 30px;
+    }
+
+    .card-box {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #ddd;
+        text-align: center;
+        margin-bottom: 25px;
+        transition: 0.3s;
+    }
+
+    .card-box:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-box h5 {
+        margin: 12px 0;
+    }
+
+    .card-box a {
+        text-decoration: none;
+        color: #243447;
+    }
+
+    .icon {
+        font-size: 38px;
+    }
+</style>
+
+<div class="sidebar">
+
+    <h3>📚 Bibliothèque</h3>
+
+    <a href="{{ path('app_dashboard') }}">🏠 Tableau de bord</a>
+    <a href="{{ path('app_livre_index') }}">📚 Gestion des livres</a>
+    <a href="{{ path('app_categorie_index') }}">📂 Catégories</a>
+    <a href="{{ path('app_auteur_index') }}">✍️ Auteurs</a>
+    <a href="{{ path('app_editeur_index') }}">🏢 Éditeurs</a>
+    <a href="{{ path('app_reservation_index') }}">📅 Réservations</a>
+    <a href="{{ path('app_emprunt_index') }}">📖 Emprunts et retours</a>
+    <a href="{{ path('app_chat') }}">
+    🤖 Assistant IA
+</a>
+
+</div>
+
+<div class="main">
+
+    <h2>Tableau de bord</h2>
+    <p>Bienvenue dans votre application de gestion de bibliothèque.</p>
+
+    <hr>
+
+    <div class="row mt-4">
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <div class="icon">📚</div>
+                <h5>Livres</h5>
+                <p>Gérer les livres de la bibliothèque.</p>
+                <a href="{{ path('app_livre_index') }}">Accéder →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <div class="icon">📂</div>
+                <h5>Catégories</h5>
+                <p>Gérer les catégories des livres.</p>
+                <a href="{{ path('app_categorie_index') }}">Accéder →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <div class="icon">✍️</div>
+                <h5>Auteurs</h5>
+                <p>Gérer les auteurs.</p>
+                <a href="{{ path('app_auteur_index') }}">Accéder →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <div class="icon">🏢</div>
+                <h5>Éditeurs</h5>
+                <p>Gérer les éditeurs.</p>
+                <a href="{{ path('app_editeur_index') }}">Accéder →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <div class="icon">📅</div>
+                <h5>Réservations</h5>
+                <p>Consulter les réservations.</p>
+                <a href="{{ path('app_reservation_index') }}">Accéder →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-box">
+                <div class="icon">📖</div>
+                <h5>Emprunts</h5>
+                <p>Gérer les emprunts et les retours.</p>
+                <a href="{{ path('app_emprunt_index') }}">Accéder →</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
